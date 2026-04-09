@@ -1,0 +1,140 @@
+Metadata-Version: 2.4
+Name: casas_ssm
+Version: 0.1.0
+Summary: Event-driven state-space models for passive cognitive health monitoring
+Home-page: https://github.com/yourusername/event-driven-ssm-fusion
+Author: Luiz Takahashi Dos Reis
+Author-email: luiz.takahashi@wsu.edu
+Classifier: Development Status :: 3 - Alpha
+Classifier: Intended Audience :: Science/Research
+Classifier: Topic :: Scientific/Engineering :: Artificial Intelligence
+Classifier: Programming Language :: Python :: 3
+Classifier: Programming Language :: Python :: 3.9
+Classifier: Programming Language :: Python :: 3.10
+Classifier: Programming Language :: Python :: 3.11
+Requires-Python: >=3.9
+Description-Content-Type: text/markdown
+Requires-Dist: numpy>=2.2.2
+Requires-Dist: scipy>=1.16.0
+Requires-Dist: pandas>=2.2.2
+Requires-Dist: scikit-learn>=1.7.0
+Requires-Dist: gensim>=4.3.0
+Requires-Dist: h5py>=3.8.0
+Requires-Dist: tables>=3.8.0
+Requires-Dist: matplotlib>=3.7.0
+Requires-Dist: seaborn>=0.12.0
+Requires-Dist: plotly>=5.14.0
+Requires-Dist: statsmodels>=0.14.0
+Requires-Dist: pingouin>=0.5.3
+Requires-Dist: torch>=2.9.0
+Requires-Dist: tensorflow>=2.20.0
+Requires-Dist: tqdm>=4.65.0
+Requires-Dist: jupyter>=1.0.0
+Requires-Dist: ipykernel>=6.23.0
+Requires-Dist: python-dateutil>=2.8.0
+Requires-Dist: pytest>=7.3.0
+Requires-Dist: pytest-cov>=4.1.0
+Requires-Dist: black>=23.3.0
+Requires-Dist: flake8>=6.0.0
+Requires-Dist: mypy>=1.3.0
+Provides-Extra: dev
+Requires-Dist: pytest>=7.3.0; extra == "dev"
+Requires-Dist: pytest-cov>=4.1.0; extra == "dev"
+Requires-Dist: black>=23.3.0; extra == "dev"
+Requires-Dist: flake8>=6.0.0; extra == "dev"
+Requires-Dist: mypy>=1.3.0; extra == "dev"
+Dynamic: author
+Dynamic: author-email
+Dynamic: classifier
+Dynamic: description
+Dynamic: description-content-type
+Dynamic: home-page
+Dynamic: provides-extra
+Dynamic: requires-dist
+Dynamic: requires-python
+Dynamic: summary
+
+# Event-Driven State-Space Models for Passive Cognitive Health Monitoring
+
+## Project Overview
+This project implements an event-driven continuous-time state-space framework for passive cognitive health monitoring in smart homes. The system fuses heterogeneous ambient sensors (motion, item, door) with extreme temporal irregularity into interpretable digital biomarkers for cognitive impairment detection.
+
+## Key Features
+- **Multi-Target Tracking**: GM-PHD filter handles varying numbers of residents
+- **Sensor Vectorization**: Word2vec embeddings capture temporal sensor relationships
+- **Validated Biomarkers**: 34 digital behavioral markers from Cook & Schmitter-Edgecombe (2025)
+- **Multi-Level Validation**: Diagnostic classification, n-back correlation, activity recognition
+
+## Implementation Phases
+
+### Phase I: Data Pipeline & Semantic Classification (Weeks 1-3)
+- Exploratory data analysis
+- Functional data parser with chunked reading
+- Semantic sensor classifier
+- HDF5 storage with compression
+- **Target**: 42 processed HDF5 files with >95% sensor classification accuracy
+
+### Phase II: Spatial Inference & SSM Implementation (Weeks 4-6)
+- Sensor vectorization using word2vec
+- GM-PHD filter for multi-target tracking
+- Multi-modal fusion validation
+- **Target**: State trajectories for all 42 participants
+
+### Phase III: Behavioral Features & Validation (Weeks 7-12)
+- Extract 34 validated behavioral features
+- Binary diagnostic classification (HOA+SCD vs. MCI+Dementia)
+- N-back correlation analysis (mean performance vs. IIV)
+- Activity recognition validation
+- **Target**: >75% balanced accuracy, within 10% of TCN-CL baseline (85%)
+
+## Dataset
+- **Participants**: 42 (14 HOA, 10 SCD, 6 MCI, 7 Dementia)
+- **Duration**: 10 months (May 2024 - March 2025)
+- **Volume**: ~450,000 events per participant (~18.9M total)
+- **Sensors**: 30 semantic sensors per home (motion, door, item)
+
+## Success Criteria
+- Sensor classification accuracy: >95%
+- Diagnostic balanced accuracy: >75%
+- Competitive margin: Within 10% of TCN-CL (85%)
+- N-back correlations: ≥5 features significant (p<0.05, Bonferroni-corrected)
+- Mechanistic validation: IIV correlations stronger than mean (H5 hypothesis)
+- Activity recognition: >40% accuracy (20 classes)
+
+## Installation
+```bash
+pip install -r requirements.txt
+```
+
+## Project Structure
+```
+├── src/casas_ssm/          # Source code
+│   ├── data/               # Data loading and preprocessing
+│   ├── models/             # SSM, GM-PHD filter, vectorization
+│   ├── features/           # Behavioral feature extraction
+│   └── evaluation/         # Classification, correlation, validation
+├── tests/                  # Unit tests
+├── notebooks/              # Analysis notebooks
+├── scripts/                # Processing scripts
+├── data/                   # Data files
+│   ├── raw/               # Raw sensor data
+│   ├── processed/         # HDF5 processed files
+│   ├── validation/        # Manual labels
+│   └── features/          # Extracted features
+└── figures/               # Visualizations
+
+```
+
+## Current Phase: Phase I - Data Pipeline
+**Status**: Setting up infrastructure
+
+See `PHASE_I_GUIDE.md` for detailed implementation instructions.
+
+## References
+1. Cook, D. J., & Schmitter-Edgecombe, M. (2025). Deep learning for early detection of mild cognitive impairment using smart home ambient sensor data. The Clinical Neuropsychologist.
+2. Schmitter-Edgecombe, M., Luna, C., Beech, B., Dai, S., & Cook, D. J. (2024). Capturing cognitive capacity in the everyday environment. Neuropsychology, 39(1), 28-43.
+3. Wang, T. (2019). Unsupervised multi-resident tracking in smart environments [Doctoral dissertation, WSU].
+4. Vo, B.-N., & Ma, W.-K. (2006). The Gaussian mixture probability hypothesis density filter. IEEE Transactions on Signal Processing, 54(11), 4091-4104.
+
+## License
+Research project - Washington State University
